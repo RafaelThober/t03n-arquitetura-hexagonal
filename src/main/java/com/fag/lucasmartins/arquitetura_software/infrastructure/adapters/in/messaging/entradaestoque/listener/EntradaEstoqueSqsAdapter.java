@@ -5,7 +5,6 @@ import com.fag.lucasmartins.arquitetura_software.core.domain.bo.AdicionarEstoque
 import com.fag.lucasmartins.arquitetura_software.infrastructure.adapters.in.messaging.entradaestoque.dto.EntradaEstoqueDTO;
 import com.fag.lucasmartins.arquitetura_software.infrastructure.adapters.in.messaging.entradaestoque.exceptions.ConsumerSQSException;
 import com.fag.lucasmartins.arquitetura_software.infrastructure.adapters.in.messaging.entradaestoque.mapper.EntradaEstoqueDTOMapper;
-import io.awspring.cloud.sqs.annotation.SqsListener;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -21,7 +20,6 @@ public class EntradaEstoqueSqsAdapter {
         this.estoqueServicePort = estoqueServicePort;
     }
 
-    //@SqsListener(value = "${aws.sqs.queue.entrada-estoque}")
     public void receberMensagem(EntradaEstoqueDTO evento) {
         try {
             log.info("Evento de entrada de estoque recebido para o produto {}", evento.getProdutoId());
